@@ -71,6 +71,10 @@ a { color: inherit; text-decoration: none; }
   filter: blur(40px);
 }
 
+/* ===== Initial render (prevents layout shift while content and fonts load) ===== */
+.loading main, .loading .footer { visibility: hidden; animation: reveal-anyway 0s 2.5s forwards; }
+@keyframes reveal-anyway { to { visibility: visible; } }
+
 /* ===== Buttons ===== */
 .btn {
   display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px;

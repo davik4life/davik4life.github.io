@@ -27,6 +27,7 @@ window.PORTFOLIO = {
      status:    "live" | "archived" | "in-progress"
      hue:       0 to 360, accent colour of the generated preview (optional)
      image:     screenshot path, e.g. "assets/zyria.webp". Until the file exists, a generated preview is shown.
+     period:    optional text shown instead of the year, e.g. "2023 to now"
      featured:  true makes it a wider card */
   projects: [
     {
@@ -63,7 +64,7 @@ window.PORTFOLIO = {
       links: { live: "https://zyria.ng" },
     },
     {
-      id: "express-wages", category: "Mobile App", year: 2026, status: "live", hue: 150, // CONFIRM year
+      id: "express-wages", category: "Mobile App", year: 2023, period: "2023 to now", status: "live", hue: 150,
       title: "Express Wages",
       image: "assets/express-wages.webp",
       summary: "Earned wage access platform: mobile app, backend and website.",
@@ -79,7 +80,7 @@ window.PORTFOLIO = {
       links: { live: "https://expresswages.com" },
     },
     {
-      id: "pinnacle-mutual", category: "Website", year: 2025, status: "live", hue: 215,
+      id: "pinnacle-mutual", category: "Website", year: 2021, period: "2021 to 2025", status: "live", hue: 215,
       title: "Pinnacle Mutual Consulting",
       image: "assets/pinnacle-mutual.webp",
       summary: "Website for a US consulting, engineering and training firm.",

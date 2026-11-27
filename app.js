@@ -106,7 +106,7 @@
     <button class="card reveal${p.featured ? " featured" : ""}" type="button" data-id="${esc(p.id)}" data-cat="${esc(p.category)}">
       ${previewHTML(p)}
       <div class="card-body">
-        <div class="card-meta"><span>${esc(p.category)} · ${esc(p.year)}</span><span class="status ${esc(p.status)}">${esc(statusText[p.status] || p.status)}</span></div>
+        <div class="card-meta"><span>${esc(p.category)} · ${esc(p.period || p.year)}</span><span class="status ${esc(p.status)}">${esc(statusText[p.status] || p.status)}</span></div>
         <h3>${esc(p.title)}<span class="arrow" aria-hidden="true">↗</span></h3>
         <p>${esc(p.summary)}</p>
         <ul class="chips">${(p.stack || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
@@ -217,13 +217,13 @@
       </button>
       ${previewHTML(p)}
       <div class="detail-body">
-        <div class="detail-meta"><span>${esc(p.category)}</span><span>${esc(p.year)}</span><span class="status ${esc(p.status)}">${esc(statusText[p.status] || p.status)}</span></div>
+        <div class="detail-meta"><span>${esc(p.category)}</span><span>${esc(p.period || p.year)}</span><span class="status ${esc(p.status)}">${esc(statusText[p.status] || p.status)}</span></div>
         <h2 id="detailTitle">${esc(p.title)}</h2>
         <p class="lead">${esc(p.summary)}</p>
         <p class="desc">${esc(p.description)}</p>
         <dl class="facts">
           ${p.role ? `<div><dt>Role</dt><dd>${esc(p.role)}</dd></div>` : ""}
-          <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
+          <div><dt>Year</dt><dd>${esc(p.period || p.year)}</dd></div>
           <div><dt>Status</dt><dd>${esc(statusText[p.status] || p.status)}</dd></div>
         </dl>
         ${(p.highlights || []).length ? `<h3>Highlights</h3><ul class="hl">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
@@ -246,4 +246,8 @@
   const fromHash = () => { const m = location.hash.match(/^#project\/(.+)$/); if (m) openDetail(decodeURIComponent(m[1])); };
   addEventListener("hashchange", fromHash);
   fromHash();
+  /* ---------- Show the page once content and fonts are ready ---------- */
+  const show = () => root.classList.remove("loading");
+  if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(show);
+  else show();
 })();
