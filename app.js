@@ -86,19 +86,19 @@
   const stats = [
     ["Years building", NOW - since, "+"],
     ["Projects shipped", shipped, ""],
-    ["Open-source projects", projects.filter((p) => /open/i.test(p.category)).length, ""],
-    ["Technologies used", new Set(projects.flatMap((p) => p.stack || [])).size, "+"],
+    projects.some((p) => /open/i.test(p.category))
+      ? ["Open-source projects", projects.filter((p) => /open/i.test(p.category)).length, ""]
+      : ["Live in production", projects.filter((p) => p.status === "live").length, ""],
+    ["Technologies used", new Set([...projects.flatMap((p) => p.stack || []), ...(D.skills || []).flatMap((g) => g.items)]).size, "+"],
   ];
   $("#stats").innerHTML = stats.map(([label, n, suf]) => `<div><dt>${label}</dt><dd data-n="${n}" data-suf="${suf}">${n}${suf}</dd></div>`).join("");
 
   /* ---------- Projects ---------- */
-  const previewHTML = (p) => p.image
-    ? `<div class="preview"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" /></div>`
-    : `<div class="preview"><div class="gen" style="--h:${hueOf(p)}">
+  const previewHTML = (p) => `<div class="preview"><div class="gen" style="--h:${hueOf(p)}">
         <div class="mock"><span class="mock-label">${esc(p.id)}</span>
           <div class="mock-line hl"></div><div class="mock-line" style="width:72%"></div><div class="mock-line" style="width:55%"></div>
           <div class="mock-row"><span></span><span></span><span></span></div>
-        </div></div></div>`;
+        </div></div>${p.image ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" onerror="this.remove()" />` : ""}</div>`;
 
   $("#projects").innerHTML = projects.map((p) => `
     <button class="card reveal${p.featured ? " featured" : ""}" type="button" data-id="${esc(p.id)}" data-cat="${esc(p.category)}">
@@ -214,13 +214,12 @@
         <p class="lead">${esc(p.summary)}</p>
         <p class="desc">${esc(p.description)}</p>
         <dl class="facts">
-          <div><dt>Role</dt><dd>${esc(p.role || "N/A")}</dd></div>
+          ${p.role ? `<div><dt>Role</dt><dd>${esc(p.role)}</dd></div>` : ""}
           <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
           <div><dt>Status</dt><dd>${esc(statusText[p.status] || p.status)}</dd></div>
         </dl>
         ${(p.highlights || []).length ? `<h3>Highlights</h3><ul class="hl">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
-        <h3>Built with</h3>
-        <ul class="chips">${(p.stack || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+        ${(p.stack || []).length ? `<h3>Built with</h3><ul class="chips">${p.stack.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
         <div class="detail-actions">
           ${links.live ? `<a class="btn btn-primary" href="${esc(links.live)}" target="_blank" rel="noopener">View live ↗</a>` : ""}
           ${links.code ? `<a class="btn" href="${esc(links.code)}" target="_blank" rel="noopener">Source code ↗</a>` : ""}
@@ -231,7 +230,7 @@
     $(".detail-close", dlg).addEventListener("click", () => dlg.close());
     $(".share", dlg).addEventListener("click", () => copy(`${location.origin}${location.pathname}#project/${p.id}`, "Link copied"));
     history.replaceState(null, "", `#project/${p.id}`);
-    if (!dlg.open) { dlg.showModal(); $(".detail-close", dlg).focus({ focusVisible: false }); }
+    if (!dlg.open) { dlg.showModal(); dlg.focus(); }
     dlg.scrollTop = 0;
   }
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });

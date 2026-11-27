@@ -26,80 +26,65 @@ window.PORTFOLIO = {
      category:  any label, e.g. "Web", "Backend", "Mobile", "Open Source"
      status:    "live" | "archived" | "in-progress"
      hue:       0 to 360, accent colour of the generated preview (optional)
-     image:     optional screenshot path, e.g. "assets/atlas.jpg" (replaces the generated preview)
+     image:     screenshot path, e.g. "assets/zyria.png". Until the file exists, a generated preview is shown.
      featured:  true makes it a wider card */
   projects: [
     {
-      id: "relay", category: "Backend", year: 2026, status: "in-progress", hue: 200,
-      title: "Relay",
-      summary: "Durable webhook delivery at scale.", // SAMPLE
-      description: "Retries, signing and replay for outgoing webhooks, so integrations never silently lose an event. Currently in production testing.",
-      role: "Architect", stack: ["Rust", "Kafka", "Kubernetes"],
-      highlights: ["Exactly-once delivery semantics", "Replay any event from the last 30 days"],
-      links: {},
+      id: "zyria", category: "Web App", year: 2026, status: "live", hue: 28, featured: true, // CONFIRM year
+      title: "Zyria",
+      image: "assets/zyria.png",
+      summary: "A multi-seller marketplace for lifestyle shopping in Nigeria.",
+      description: "Zyria lets independent sellers open storefronts and sell fashion, fragrances, tech, beauty and home goods to shoppers nationwide. It also offers a personal sourcing service for items that are not in the catalogue, and a field-agent programme that helps businesses get online.",
+      role: "", // CONFIRM: your role, e.g. "Full-stack developer"
+      stack: [], // CONFIRM: e.g. ["Next.js", "TypeScript", "PostgreSQL", "Sentry"]
+      highlights: [
+        "Multi-seller storefronts with a seller dashboard and vendor verification",
+        "Checkout with wallet, card and Interswitch payments",
+        "Nationwide delivery with order tracking",
+        "\"Source for me\" requests for items not in the catalogue",
+      ],
+      links: { live: "https://zyria.ng" },
     },
     {
-      id: "purse", category: "Mobile", year: 2025, status: "live", hue: 150,
-      title: "Purse",
-      summary: "A savings-goals wallet for first-time savers.", // SAMPLE
-      description: "Set a goal, lock funds and watch progress. Designed around clarity and trust for people saving for the first time.",
-      role: "Mobile lead", stack: ["Flutter", "Dart", "Firebase"],
-      highlights: ["10k+ downloads", "Biometric lock", "Offline-first"],
-      links: { live: "https://example.com" },
+      id: "express-wages", category: "Website", year: 2026, status: "live", hue: 150, // CONFIRM year
+      title: "Express Wages",
+      image: "assets/express-wages.png",
+      summary: "Marketing site for an earned wage access platform.",
+      description: "Express Wages lets hourly and frontline workers access pay they have already earned before payday, at no cost to employers. The site serves both audiences, with employer and employee journeys, a savings calculator, demo booking, sign-up and logins, and a resource hub.",
+      role: "", // CONFIRM
+      stack: ["Framer"], // CONFIRM: add anything else you used
+      highlights: [
+        "Separate journeys for employers and employees",
+        "Savings calculator and demo booking flow",
+        "Blog, case studies, white papers and help centre",
+      ],
+      links: { live: "https://expresswages.com" },
     },
     {
-      id: "atlas", category: "Web", year: 2024, status: "live", hue: 18, featured: true,
-      title: "Atlas",
-      summary: "The operations dashboard that replaced six spreadsheets.", // SAMPLE
-      description: "One screen for fleet, orders and revenue at a logistics company: live maps, drill-down tables and exportable reports, used daily by the whole ops team.",
-      role: "Full-stack developer", stack: ["Next.js", "TypeScript", "tRPC", "PostgreSQL"],
-      highlights: ["Daily active ops team of 60", "Report generation cut from hours to seconds"],
-      links: { live: "https://example.com", code: "https://github.com/" },
+      id: "pinnacle-mutual", category: "Website", year: 2026, status: "live", hue: 215, // CONFIRM year
+      title: "Pinnacle Mutual Consulting",
+      image: "assets/pinnacle-mutual.png",
+      summary: "Website for a US consulting, engineering and training firm.",
+      description: "Pinnacle Mutual Consulting is a Georgia-based firm offering IT consulting, software engineering, transformation and training. The site presents its services in four groups, runs a blog, and turns visitors into consultation requests.",
+      role: "", // CONFIRM
+      stack: [], // CONFIRM
+      highlights: [
+        "Services and blog posts loaded dynamically by slug",
+        "Consultation booking and contact flow",
+        "SEO and social sharing metadata on every page",
+      ],
+      links: { live: "https://pinnaclemutualconsulting.com" },
     },
     {
-      id: "pulse", category: "Backend", year: 2023, status: "live", hue: 265,
-      title: "Pulse",
-      summary: "Uptime monitoring that wakes the right person.", // SAMPLE
-      description: "Checks services from multiple regions and routes alerts to Slack, SMS or email based on who is on call.",
-      role: "Backend engineer", stack: ["Go", "PostgreSQL", "Grafana"],
-      highlights: ["200+ endpoints monitored", "Alerts in under 30 seconds"],
-      links: { code: "https://github.com/" },
-    },
-    {
-      id: "rider", category: "Mobile", year: 2022, status: "live", hue: 95,
-      title: "Rider",
-      summary: "Delivery tracking built for patchy networks.", // SAMPLE
-      description: "Live routes, proof-of-delivery photos and an offline queue that syncs the moment a rider gets signal back.",
-      role: "Mobile developer", stack: ["React Native", "Expo", "Maps SDK"],
-      highlights: ["4.7 star rating", "Offline sync queue"],
-      links: { live: "https://example.com" },
-    },
-    {
-      id: "tiny-form", category: "Open Source", year: 2022, status: "live", hue: 45,
-      title: "tiny-form",
-      summary: "Form validation in 2kb.", // SAMPLE
-      description: "A zero-dependency, schema-first validation library that works with any framework, or none.",
-      role: "Author and maintainer", stack: ["TypeScript", "Vitest"],
-      highlights: ["300+ GitHub stars", "Used in 40+ public repos"],
-      links: { code: "https://github.com/" },
-    },
-    {
-      id: "classroom-live", category: "Web", year: 2021, status: "live", hue: 330,
-      title: "Classroom Live",
-      summary: "Real-time quizzes for real classrooms.", // SAMPLE
-      description: "Teachers launch a quiz, students join from any device with a six-digit code, and results stream in as answers land.",
-      role: "Frontend lead", stack: ["React", "TypeScript", "WebSockets"],
-      highlights: ["Used across 14 schools"],
-      links: { live: "https://example.com", code: "https://github.com/" },
-    },
-    {
-      id: "market-day", category: "Web", year: 2020, status: "archived", hue: 5,
-      title: "Market Day",
-      summary: "Storefronts for small market vendors.", // SAMPLE
-      description: "Let vendors list products and take orders over WhatsApp without a full e-commerce stack. Where it all started.",
-      role: "Solo build", stack: ["HTML", "CSS", "JavaScript", "Firebase"],
-      highlights: ["120+ vendors onboarded", "Loads in under 1s on 3G"],
-      links: { code: "https://github.com/" },
+      id: "survive-naija", category: "Game", year: 2026, status: "live", hue: 120, // CONFIRM year
+      title: "Survive Naija",
+      image: "assets/survive-naija.png",
+      summary: "Can you survive Detty December on one salary?",
+      description: "A browser game set in the Nigerian festive season. Players try to make their salary last until January 1st while December plans keep getting more expensive.",
+      role: "", // CONFIRM
+      stack: [], // CONFIRM
+      highlights: [], // CONFIRM: e.g. number of players, how it spread
+      links: { live: "https://survivenaija.com" },
     },
   ],
 
