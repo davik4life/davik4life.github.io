@@ -26,13 +26,13 @@ window.PORTFOLIO = {
      category:  any label, e.g. "Web", "Backend", "Mobile", "Open Source"
      status:    "live" | "archived" | "in-progress"
      hue:       0 to 360, accent colour of the generated preview (optional)
-     image:     screenshot path, e.g. "assets/zyria.png". Until the file exists, a generated preview is shown.
+     image:     screenshot path, e.g. "assets/zyria.webp". Until the file exists, a generated preview is shown.
      featured:  true makes it a wider card */
   projects: [
     {
       id: "zyria", category: "Web App", year: 2026, status: "live", hue: 28, featured: true, // CONFIRM year
       title: "Zyria",
-      image: "assets/zyria.png",
+      image: "assets/zyria.webp",
       summary: "A multi-seller marketplace for lifestyle shopping in Nigeria.",
       description: "Zyria lets independent sellers open storefronts and sell fashion, fragrances, tech, beauty and home goods to shoppers nationwide. It also offers a personal sourcing service for items that are not in the catalogue, and a field-agent programme that helps businesses get online.",
       role: "", // CONFIRM: your role, e.g. "Full-stack developer"
@@ -48,7 +48,7 @@ window.PORTFOLIO = {
     {
       id: "express-wages", category: "Website", year: 2026, status: "live", hue: 150, // CONFIRM year
       title: "Express Wages",
-      image: "assets/express-wages.png",
+      image: "assets/express-wages.webp",
       summary: "Marketing site for an earned wage access platform.",
       description: "Express Wages lets hourly and frontline workers access pay they have already earned before payday, at no cost to employers. The site serves both audiences, with employer and employee journeys, a savings calculator, demo booking, sign-up and logins, and a resource hub.",
       role: "", // CONFIRM
@@ -63,7 +63,7 @@ window.PORTFOLIO = {
     {
       id: "pinnacle-mutual", category: "Website", year: 2026, status: "live", hue: 215, // CONFIRM year
       title: "Pinnacle Mutual Consulting",
-      image: "assets/pinnacle-mutual.png",
+      image: "assets/pinnacle-mutual.webp",
       summary: "Website for a US consulting, engineering and training firm.",
       description: "Pinnacle Mutual Consulting is a Georgia-based firm offering IT consulting, software engineering, transformation and training. The site presents its services in four groups, runs a blog, and turns visitors into consultation requests.",
       role: "", // CONFIRM
@@ -78,12 +78,17 @@ window.PORTFOLIO = {
     {
       id: "survive-naija", category: "Game", year: 2026, status: "live", hue: 120, // CONFIRM year
       title: "Survive Naija",
-      image: "assets/survive-naija.png",
-      summary: "Can you survive Detty December on one salary?",
-      description: "A browser game set in the Nigerian festive season. Players try to make their salary last until January 1st while December plans keep getting more expensive.",
+      image: "assets/survive-naija.webp",
+      summary: "Daily story quests about everyday Nigerian life.",
+      description: "A browser game with new short story quests every day, built around situations every Nigerian knows: your first day as a corper at your PPA, a birthday party where you are paying, the bank queue on a Monday morning. Players make choices, laugh, and share the result with their friends. A seasonal \"Detty December Survivor\" mode challenges players to make one salary last until January 1st.",
       role: "", // CONFIRM
       stack: [], // CONFIRM
-      highlights: [], // CONFIRM: e.g. number of players, how it spread
+      highlights: [
+        "New quests released every day, with a live countdown to the next drop",
+        "Story categories like Be Someone, Show Up and Go Somewhere",
+        "Built to be played, laughed at and shared with friends",
+        "Seasonal Detty December Survivor event",
+      ], // CONFIRM: add player numbers if you have them
       links: { live: "https://survivenaija.com" },
     },
   ],
