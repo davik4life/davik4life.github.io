@@ -251,15 +251,19 @@ a { color: inherit; text-decoration: none; }
 
 /* ===== Timeline ===== */
 .timeline { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-.timeline li {
+.timeline > li {
   display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 24px; align-items: baseline;
   padding: 24px 4px; border-bottom: 1px solid var(--border); transition: background .2s;
 }
-.timeline li:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+.timeline > li:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
 .t-when { font: 500 13px var(--mono); color: var(--faint); }
 .t-title { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
 .t-org { color: var(--accent); font-weight: 500; }
 .t-note { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.t-place { font: 500 12px var(--mono); color: var(--faint); margin-top: 2px; }
+.t-points { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.t-points li { position: relative; padding-left: 18px; color: var(--muted); font-size: 15px; }
+.t-points li::before { content: ""; position: absolute; left: 2px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
 .t-now { font: 500 11px var(--mono); padding: 3px 8px; border-radius: 99px; color: var(--green); border: 1px solid color-mix(in srgb, var(--green) 40%, transparent); background: color-mix(in srgb, var(--green) 10%, transparent); }
 
 /* ===== Skills ===== */
@@ -341,8 +345,8 @@ a { color: inherit; text-decoration: none; }
   .stats > div:nth-child(n+3) { border-top: 1px solid var(--border); }
   .projects { grid-template-columns: 1fr; }
   .card.featured { grid-column: auto; }
-  .timeline li { grid-template-columns: 1fr; gap: 4px; }
-  .timeline li .t-now { justify-self: start; }
+  .timeline > li { grid-template-columns: 1fr; gap: 4px; }
+  .timeline > li .t-now { justify-self: start; }
   .facts { grid-template-columns: 1fr; }
   .detail-body { padding: 24px 20px; }
   .editor-code { font-size: 12px; }

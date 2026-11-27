@@ -59,7 +59,7 @@
   const firstName = D.name.split(/\s+/)[0].toLowerCase();
   $("#editorFile").textContent = `${firstName}.ts`;
   const categories = [...new Set(projects.map((p) => p.category))];
-  const topStack = [...new Set((D.skills || []).flatMap((g) => g.items))].slice(0, 4);
+  const topStack = [...new Set((D.skills || []).flatMap((g) => g.items.map((i) => i.replace(/\s*\(.*\)/, ""))))].slice(0, 4);
   const current = projects.find((p) => p.status === "in-progress");
   const shipped = projects.filter((p) => p.status !== "in-progress").length;
   const S = (v) => `<span class="tk-s">"${esc(v)}"</span>`;
@@ -73,6 +73,7 @@
     `  ${K("focus")}${arr(categories)}<span class="tk-p">,</span>`,
     `  ${K("stack")}${arr(topStack)}<span class="tk-p">,</span>`,
     `  ${K("shipped")}<span class="tk-n">${shipped}</span><span class="tk-p">,</span>`,
+    (D.education || [])[0] ? `  ${K("studying")}${S(D.education[0].title.replace(/^B\.S\. in /, "BSc ") + ", " + D.education[0].org.replace(/Brigham Young University-Idaho/, "BYU-Idaho"))}<span class="tk-p">,</span>` : null,
     current ? `  ${K("currently")}${S(`Building ${current.title}`)}<span class="tk-p">,</span>` : null,
     `  ${K("available")}<span class="tk-w">${D.available ? "true" : "false"}</span><span class="tk-p">,</span>`,
     `<span class="tk-p">};</span>`,
@@ -89,7 +90,7 @@
     ["Projects shipped", shipped, ""],
     projects.some((p) => /open/i.test(p.category))
       ? ["Open-source projects", projects.filter((p) => /open/i.test(p.category)).length, ""]
-      : ["Live in production", projects.filter((p) => p.status === "live").length, ""],
+      : ["Companies worked with", (D.experience || []).length, ""],
     ["Technologies used", new Set([...projects.flatMap((p) => p.stack || []), ...(D.skills || []).flatMap((g) => g.items)]).size, "+"],
   ];
   $("#stats").innerHTML = stats.map(([label, n, suf]) => `<div><dt>${label}</dt><dd data-n="${n}" data-suf="${suf}">${n}${suf}</dd></div>`).join("");
@@ -129,6 +130,7 @@
     const t = e.target.closest(".tab"); if (!t) return;
     $$(".tab", filters).forEach((x) => x.setAttribute("aria-selected", String(x === t)));
     const cat = t.dataset.cat;
+    $("#workTitle").textContent = cat === "All" ? "Projects" : `${cat} projects`;
     $$(".card", grid).forEach((c) => {
       c.hidden = cat !== "All" && c.dataset.cat !== cat;
       if (cat !== "All") c.classList.remove("featured");
@@ -136,16 +138,21 @@
     });
   });
 
-  /* ---------- Experience ---------- */
-  $("#timeline").innerHTML = (D.experience || []).map((x) => `
+  /* ---------- Experience & education ---------- */
+  const timelineHTML = (list) => (list || []).map((x) => `
     <li class="reveal">
       <span class="t-when">${esc(x.when)}</span>
       <div>
         <h3 class="t-title">${esc(x.title)} <span class="muted">at</span> <span class="t-org">${esc(x.org)}</span></h3>
+        ${x.place ? `<div class="t-place">${esc(x.place)}</div>` : ""}
         ${x.note ? `<p class="t-note">${esc(x.note)}</p>` : ""}
+        ${(x.points || []).length ? `<ul class="t-points">${x.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>` : ""}
       </div>
-      ${/now|present/i.test(x.when) ? `<span class="t-now">Current</span>` : "<span></span>"}
+      ${/now|present/i.test(x.when) ? `<span class="t-now">Current</span>` : /expected/i.test(x.when) ? `<span class="t-now">In progress</span>` : "<span></span>"}
     </li>`).join("");
+  $("#timeline").innerHTML = timelineHTML(D.experience);
+  if ((D.education || []).length) $("#eduList").innerHTML = timelineHTML(D.education);
+  else { $("#education").remove(); $('.nav-links a[href="#education"]').remove(); }
 
   /* ---------- Skills ---------- */
   $("#skillsGrid").innerHTML = (D.skills || []).map((g) => `

@@ -11,14 +11,14 @@ window.PORTFOLIO = {
   timezone: "Africa/Lagos",
   available: true, // shows "Available for work" in the hero
   intro:
-    "I design and build reliable software across web, backend and mobile, taking products from first commit to production and keeping them running.", // SAMPLE
+    "Full-stack software engineer building scalable web applications, RESTful APIs and containerized services. I care about clean code, thorough testing, and owning work end to end.",
 
-  email: "hello@example.com", // SAMPLE
+  email: "davik4life@gmail.com",
   links: [
     { label: "GitHub", url: "https://github.com/davik4life" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/davik4lifeinternetwork/" },
     { label: "X", url: "https://x.com/davik4life" },
-    { label: "Resume", url: "#" }, // Add your resume link here (e.g. "assets/resume.pdf"); hidden until then
+    { label: "Resume", url: "assets/resume.pdf" },
   ],
 
   /* Projects, shown newest first.
@@ -30,13 +30,29 @@ window.PORTFOLIO = {
      featured:  true makes it a wider card */
   projects: [
     {
+      id: "trndline", category: "Web App", year: 2026, status: "live", hue: 265,
+      title: "TRNDLINE",
+      summary: "Trading strategy and paper-trading analytics platform.",
+      description: "Built and shipped full-stack production features at TradeIT Solutions for TRNDLINE, a platform where traders build strategies, paper-trade them and analyse the results.",
+      role: "Software Engineer, TradeIT Solutions",
+      stack: ["Docker", "REST APIs"],
+      highlights: [
+        "Designed and maintained backend APIs and user onboarding flows",
+        "Built real-time market setup monitoring services",
+        "Developed responsive frontend interfaces",
+        "Ran end-to-end QA testing across user tiers",
+        "Containerized services with Docker for local development and production deployments",
+      ],
+      links: {},
+    },
+    {
       id: "zyria", category: "Web App", year: 2026, status: "live", hue: 28, featured: true, // CONFIRM year
       title: "Zyria",
       image: "assets/zyria.webp",
       summary: "A multi-seller marketplace for lifestyle shopping in Nigeria.",
       description: "Zyria lets independent sellers open storefronts and sell fashion, fragrances, tech, beauty and home goods to shoppers nationwide. It also offers a personal sourcing service for items that are not in the catalogue, and a field-agent programme that helps businesses get online.",
       role: "", // CONFIRM: your role, e.g. "Full-stack developer"
-      stack: [], // CONFIRM: e.g. ["Next.js", "TypeScript", "PostgreSQL", "Sentry"]
+      stack: ["Node.js", "JavaScript", "Python", "PostgreSQL"],
       highlights: [
         "Multi-seller storefronts with a seller dashboard and vendor verification",
         "Checkout with wallet, card and Interswitch payments",
@@ -61,17 +77,18 @@ window.PORTFOLIO = {
       links: { live: "https://expresswages.com" },
     },
     {
-      id: "pinnacle-mutual", category: "Website", year: 2026, status: "live", hue: 215, // CONFIRM year
+      id: "pinnacle-mutual", category: "Website", year: 2025, status: "live", hue: 215,
       title: "Pinnacle Mutual Consulting",
       image: "assets/pinnacle-mutual.webp",
       summary: "Website for a US consulting, engineering and training firm.",
-      description: "Pinnacle Mutual Consulting is a Georgia-based firm offering IT consulting, software engineering, transformation and training. The site presents its services in four groups, runs a blog, and turns visitors into consultation requests.",
-      role: "", // CONFIRM
-      stack: [], // CONFIRM
+      description: "Pinnacle Mutual Consulting is a Georgia-based firm offering IT consulting, software engineering, transformation and training. As full-stack developer from 2021 to 2025, I led the team that built, maintained and deployed its production web applications, working with design and product stakeholders on continuous improvements.",
+      role: "Full-stack developer and team lead",
+      stack: ["PHP", "JavaScript", "phpMyAdmin"],
       highlights: [
+        "Led a team of two mid-level developers",
+        "Owned deployments from staging to production",
         "Services and blog posts loaded dynamically by slug",
         "Consultation booking and contact flow",
-        "SEO and social sharing metadata on every page",
       ],
       links: { live: "https://pinnaclemutualconsulting.com" },
     },
@@ -82,31 +99,59 @@ window.PORTFOLIO = {
       summary: "Daily story quests about everyday Nigerian life.",
       description: "A browser game with new short story quests every day, built around situations every Nigerian knows: your first day as a corper at your PPA, a birthday party where you are paying, the bank queue on a Monday morning. Players make choices, laugh, and share the result with their friends. A seasonal \"Detty December Survivor\" mode challenges players to make one salary last until January 1st.",
       role: "", // CONFIRM
-      stack: [], // CONFIRM
+      stack: ["HTML", "CSS", "JavaScript", "PWA"],
       highlights: [
         "New quests released every day, with a live countdown to the next drop",
         "Story categories like Be Someone, Show Up and Go Somewhere",
         "Built to be played, laughed at and shared with friends",
         "Seasonal Detty December Survivor event",
+        "Installable Progressive Web App (PWA)",
       ], // CONFIRM: add player numbers if you have them
       links: { live: "https://survivenaija.com" },
     },
   ],
 
-  // Work history
+  // Work history (newest first). "points" are optional bullet lines.
   experience: [
-    { when: "2024 to Now", title: "Senior Software Engineer", org: "Company Name", note: "Leading the platform team." },     // SAMPLE
-    { when: "2022 to 2024", title: "Software Engineer", org: "Company Name", note: "Mobile and backend products used daily by thousands." }, // SAMPLE
-    { when: "2020 to 2022", title: "Frontend Developer", org: "Company Name", note: "Fast, accessible interfaces." },     // SAMPLE
-    { when: "2019", title: "First line of code", org: "Self-taught", note: "Never stopped." },                             // SAMPLE
+    {
+      when: "2026 to Present", title: "Software Engineer", org: "TradeIT Solutions", place: "USA, Remote",
+      note: "Building TRNDLINE, a trading strategy and paper-trading analytics platform.",
+      points: [
+        "Built and shipped full-stack production features",
+        "Designed and maintained backend APIs, onboarding flows and real-time market monitoring services",
+        "Containerized services with Docker for reliable local and production environments",
+      ],
+    },
+    {
+      when: "Mar 2021 to Oct 2025", title: "Full-Stack Developer", org: "Pinnacle Mutual Consulting LLC", place: "USA, Remote",
+      note: "Led a team of two mid-level developers to build, maintain and deploy production web applications from staging to production.",
+      points: ["Worked with design and product stakeholders to ship continuous site enhancements and client web solutions"],
+    },
+    {
+      when: "Dec 2018 to Feb 2021", title: "Web Developer (Contract)", org: "P4 Groups LLC", place: "USA, Remote",
+      note: "Part of a five-person engineering and product team shipping website releases, managing staging-to-production pipelines and maintaining client platforms.",
+    },
+    {
+      when: "Jul 2016 to Oct 2019", title: "Web Developer and Lead Technical Support", org: "TnT Virgin Noni (Crews LTD)",
+      note: "Delivered technical support, resolved system and network issues within SLAs, and worked with engineering on product releases.",
+    },
+  ],
+
+  education: [
+    {
+      when: "Expected 2027", title: "B.S. in Computer Science", org: "Brigham Young University-Idaho", place: "Remote",
+      note: "Coursework: Data Structures and Algorithms, Object-Oriented Programming, Web and Backend Engineering, Distributed and Cloud Fundamentals.",
+    },
+    {
+      when: "2009 to 2011", title: "Diploma in Computer Engineering and Networking", org: "SOFT-TECH Computer Engineering College",
+    },
   ],
 
   // Toolkit
   skills: [
-    { group: "Languages", items: ["TypeScript", "JavaScript", "Go", "Python", "Dart", "SQL"] },
-    { group: "Frontend", items: ["React", "Next.js", "Tailwind", "Accessibility"] },
-    { group: "Backend", items: ["Node.js", "PostgreSQL", "Redis", "GraphQL", "Queues"] },
-    { group: "Mobile", items: ["React Native", "Flutter", "Expo"] },
-    { group: "Operations", items: ["Docker", "GitHub Actions", "AWS", "Vercel"] },
+    { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Python", "PHP", "C#", "Go (foundational)", "HTML5", "CSS3"] },
+    { group: "Frontend and Web", items: ["React", "Next.js", "Node.js", "Django", "RESTful APIs", "WordPress", "Webflow"] },
+    { group: "Cloud and DevOps", items: ["Docker", "Kubernetes (foundational)", "Linux", "CI/CD", "Git", "GitHub"] },
+    { group: "Databases and Tools", items: ["PostgreSQL", "Redis", "VS Code", "Jira", "Trello", "Slack"] },
   ],
 };
