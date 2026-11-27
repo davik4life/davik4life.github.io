@@ -30,20 +30,21 @@ window.PORTFOLIO = {
      featured:  true makes it a wider card */
   projects: [
     {
-      id: "trndline", category: "Web App", year: 2026, status: "live", hue: 265,
+      id: "trndline", category: "Web App", year: 2026, status: "live", hue: 265, featured: true,
       title: "TRNDLINE",
-      summary: "Trading strategy and paper-trading analytics platform.",
-      description: "Built and shipped full-stack production features at TradeIT Solutions for TRNDLINE, a platform where traders build strategies, paper-trade them and analyse the results.",
+      image: "assets/trndline.webp",
+      summary: "A 24/7 AI market mentor for traders.",
+      description: "TRNDLINE monitors your trading around the clock, marks entry, exit and stop-loss levels on your chart, refines your strategy and coaches you through a simulated practice platform. Each insight shows the market read, the likely direction, and the exact price at which the idea would be wrong. I build and ship full-stack production features for it at TradeIT Solutions.",
       role: "Software Engineer, TradeIT Solutions",
-      stack: ["Docker", "REST APIs"],
+      stack: ["Node.js", "Python", "JavaScript", "AI & ML", "PostgreSQL"],
       highlights: [
+        "AI insights with market read, direction, and entry, exit and stop levels drawn on the chart",
+        "Real-time market setup monitoring and radar alerts",
         "Designed and maintained backend APIs and user onboarding flows",
-        "Built real-time market setup monitoring services",
-        "Developed responsive frontend interfaces",
-        "Ran end-to-end QA testing across user tiers",
-        "Containerized services with Docker for local development and production deployments",
+        "End-to-end QA testing across user tiers",
+        "Containerized services with Docker for local development and production",
       ],
-      links: {},
+      links: { live: "https://trndline.ai" },
     },
     {
       id: "zyria", category: "Web App", year: 2026, status: "live", hue: 28, featured: true, // CONFIRM year
@@ -62,14 +63,15 @@ window.PORTFOLIO = {
       links: { live: "https://zyria.ng" },
     },
     {
-      id: "express-wages", category: "Website", year: 2026, status: "live", hue: 150, // CONFIRM year
+      id: "express-wages", category: "Mobile App", year: 2026, status: "live", hue: 150, // CONFIRM year
       title: "Express Wages",
       image: "assets/express-wages.webp",
-      summary: "Marketing site for an earned wage access platform.",
-      description: "Express Wages lets hourly and frontline workers access pay they have already earned before payday, at no cost to employers. The site serves both audiences, with employer and employee journeys, a savings calculator, demo booking, sign-up and logins, and a resource hub.",
+      summary: "Earned wage access platform: mobile app, backend and website.",
+      description: "Express Wages lets hourly and frontline workers access pay they have already earned before payday, at no cost to employers and with no change to payroll. The platform spans a Flutter mobile app where employees see their available balance and start transfers, a C# backend with MongoDB, and a Framer marketing site with separate journeys for employers and employees.",
       role: "", // CONFIRM
-      stack: ["Framer"], // CONFIRM: add anything else you used
+      stack: ["Flutter", "Dart", "C#", "MongoDB", "Framer"],
       highlights: [
+        "Mobile app showing available earned balance, daily limits and instant transfers",
         "Separate journeys for employers and employees",
         "Savings calculator and demo booking flow",
         "Blog, case studies, white papers and help centre",
@@ -149,9 +151,9 @@ window.PORTFOLIO = {
 
   // Toolkit
   skills: [
-    { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Python", "PHP", "C#", "Go (foundational)", "HTML5", "CSS3"] },
-    { group: "Frontend and Web", items: ["React", "Next.js", "Node.js", "Django", "RESTful APIs", "WordPress", "Webflow"] },
+    { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Python", "PHP", "C#", "Dart", "Go (foundational)", "HTML5", "CSS3"] },
+    { group: "Frontend and Web", items: ["React", "Next.js", "Node.js", "Flutter", "Django", "RESTful APIs", "WordPress", "Webflow"] },
     { group: "Cloud and DevOps", items: ["Docker", "Kubernetes (foundational)", "Linux", "CI/CD", "Git", "GitHub"] },
-    { group: "Databases and Tools", items: ["PostgreSQL", "Redis", "VS Code", "Jira", "Trello", "Slack"] },
+    { group: "Databases and Tools", items: ["PostgreSQL", "MongoDB", "Redis", "VS Code", "Jira", "Trello", "Slack"] },
   ],
 };
