@@ -1,18 +1,18 @@
-# Victor Adeshile: the reel
+# Victor Adeshile: portfolio
 
-A dark, cinematic portfolio presented like a film.
+A clean, fast personal portfolio with dark and light themes.
 
-- Opening title sequence (plays once per visit, skippable with any key or click)
-- Projects are "scenes" in a reel that slides sideways as you scroll down (stacked on phones)
-- Every scene opens a full-screen case study, with a shareable link: `yoursite/#scene/<id>`
-- Experience shown as film credits, toolkit as an equipment list, contact as a post-credits scene
-- Film grain, a cursor spotlight, and a live timecode that counts up as you scroll
-- Zero dependencies, no build step. Respects reduced-motion settings.
+- Hero with live availability status, local time and a profile rendered as code
+- At-a-glance stats calculated from your data
+- Project grid with category filters; each project opens a detail view with a shareable link: `yoursite/#project/<id>`
+- Experience timeline, skills and contact with one-click email copy
+- Dark and light themes (follows the visitor's system setting), fully responsive, keyboard accessible
+- Zero dependencies, no build step
 
 ## Editing content
 
 **Only edit `data.js`.** Replace every line marked `// SAMPLE` with your own details.
-Each project gets generated poster art; set `hue` (0 to 360) to choose its colour, or set
+Each project gets a generated preview; set `hue` (0 to 360) to choose its accent colour, or set
 `image: "assets/your-screenshot.jpg"` to use a real screenshot instead.
 
 Preview locally:
@@ -26,7 +26,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 1. Create a repo named **`<your-username>.github.io`** (that becomes your URL).
 2. Push this folder:
    ```bash
-   git init && git add . && git commit -m "Roll film"
+   git init && git add . && git commit -m "Initial portfolio"
    git branch -M main
    git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
    git push -u origin main
@@ -43,4 +43,3 @@ python3 -m http.server 8000   # then open http://localhost:8000
 3. In **Settings > Pages**, enter the domain and tick **Enforce HTTPS** once it is available.
 
 All paths in the site are relative, so nothing else needs to change.
-# Portfolio

@@ -1,0 +1,242 @@
+/* Renders the portfolio from window.PORTFOLIO (data.js).
+   You should not need to edit this file to change content. */
+(() => {
+  "use strict";
+  const D = window.PORTFOLIO;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const NOW = new Date().getFullYear();
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const statusText = { live: "Live", archived: "Archived", "in-progress": "In progress" };
+  const hueOf = (p) => (typeof p.hue === "number" ? p.hue : [...p.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7));
+
+  const projects = [...D.projects].sort((a, b) => b.year - a.year);
+  const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+  const resume = D.links.find((l) => /resume|cv/i.test(l.label));
+  const socials = D.links.filter((l) => l !== resume);
+
+  /* ---------- Theme ---------- */
+  const root = document.documentElement;
+  $("#themeToggle").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (_) {}
+  });
+
+  /* ---------- Toast ---------- */
+  const toast = $("#toast");
+  let toastTimer;
+  const notify = (msg) => {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+  };
+  const copy = async (text, msg) => {
+    try { await navigator.clipboard.writeText(text); notify(msg); }
+    catch (_) { prompt("Copy this:", text); }
+  };
+
+  /* ---------- Header & hero ---------- */
+  const initials = D.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  $("#brandMark").textContent = initials;
+  $("#brandName").textContent = D.name;
+  $("#heroName").textContent = D.name;
+  $("#heroRole").textContent = D.role;
+  $("#heroIntro").textContent = D.intro;
+  if (resume) $("#navResume").href = resume.url; else $("#navResume").remove();
+  $("#heroLinks").innerHTML = socials.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("");
+
+  const pill = $("#statusPill");
+  const city = (D.location || "").split(",")[0];
+  const renderPill = () => {
+    let time = "";
+    try { time = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: D.timezone }).format(new Date()); } catch (_) {}
+    pill.innerHTML = `<span class="dot${D.available ? "" : " busy"}"></span>${D.available ? "Available for work" : "Not taking new work"}<span class="sep"></span>${esc(city)}${time ? ` · ${time}` : ""}`;
+  };
+  renderPill(); setInterval(renderPill, 30000);
+
+  /* ---------- Code editor card ---------- */
+  const firstName = D.name.split(/\s+/)[0].toLowerCase();
+  $("#editorFile").textContent = `${firstName}.ts`;
+  const categories = [...new Set(projects.map((p) => p.category))];
+  const topStack = [...new Set((D.skills || []).flatMap((g) => g.items))].slice(0, 4);
+  const current = projects.find((p) => p.status === "in-progress");
+  const shipped = projects.filter((p) => p.status !== "in-progress").length;
+  const S = (v) => `<span class="tk-s">"${esc(v)}"</span>`;
+  const K = (k) => `<span class="tk-k">${k}</span><span class="tk-p">:</span> `;
+  const arr = (a) => `<span class="tk-p">[</span>${a.map(S).join('<span class="tk-p">, </span>')}<span class="tk-p">]</span>`;
+  const lines = [
+    `<span class="tk-c">// ${esc(D.role.toLowerCase())}, ${esc(D.location)}</span>`,
+    `<span class="tk-w">const</span> ${firstName} <span class="tk-p">=</span> <span class="tk-p">{</span>`,
+    `  ${K("name")}${S(D.name)}<span class="tk-p">,</span>`,
+    `  ${K("role")}${S(D.role)}<span class="tk-p">,</span>`,
+    `  ${K("focus")}${arr(categories)}<span class="tk-p">,</span>`,
+    `  ${K("stack")}${arr(topStack)}<span class="tk-p">,</span>`,
+    `  ${K("shipped")}<span class="tk-n">${shipped}</span><span class="tk-p">,</span>`,
+    current ? `  ${K("currently")}${S(`Building ${current.title}`)}<span class="tk-p">,</span>` : null,
+    `  ${K("available")}<span class="tk-w">${D.available ? "true" : "false"}</span><span class="tk-p">,</span>`,
+    `<span class="tk-p">};</span>`,
+    ``,
+    `<span class="tk-w">export default</span> ${firstName}<span class="tk-p">;</span><span class="cursor"></span>`,
+  ].filter((l) => l !== null);
+  $("#editorCode").innerHTML = lines.map((l) => `<span class="ln">${l}</span>`).join("");
+
+  /* ---------- Stats ---------- */
+  const expYears = (D.experience || []).flatMap((x) => (x.when.match(/\d{4}/g) || []).map(Number));
+  const since = Math.min(...expYears, ...projects.map((p) => p.year));
+  const stats = [
+    ["Years building", NOW - since, "+"],
+    ["Projects shipped", shipped, ""],
+    ["Open-source projects", projects.filter((p) => /open/i.test(p.category)).length, ""],
+    ["Technologies used", new Set(projects.flatMap((p) => p.stack || [])).size, "+"],
+  ];
+  $("#stats").innerHTML = stats.map(([label, n, suf]) => `<div><dt>${label}</dt><dd data-n="${n}" data-suf="${suf}">${n}${suf}</dd></div>`).join("");
+
+  /* ---------- Projects ---------- */
+  const previewHTML = (p) => p.image
+    ? `<div class="preview"><img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" /></div>`
+    : `<div class="preview"><div class="gen" style="--h:${hueOf(p)}">
+        <div class="mock"><span class="mock-label">${esc(p.id)}</span>
+          <div class="mock-line hl"></div><div class="mock-line" style="width:72%"></div><div class="mock-line" style="width:55%"></div>
+          <div class="mock-row"><span></span><span></span><span></span></div>
+        </div></div></div>`;
+
+  $("#projects").innerHTML = projects.map((p) => `
+    <button class="card reveal${p.featured ? " featured" : ""}" type="button" data-id="${esc(p.id)}" data-cat="${esc(p.category)}">
+      ${previewHTML(p)}
+      <div class="card-body">
+        <div class="card-meta"><span>${esc(p.category)} · ${esc(p.year)}</span><span class="status ${esc(p.status)}">${esc(statusText[p.status] || p.status)}</span></div>
+        <h3>${esc(p.title)}<span class="arrow" aria-hidden="true">↗</span></h3>
+        <p>${esc(p.summary)}</p>
+        <ul class="chips">${(p.stack || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      </div>
+    </button>`).join("");
+
+  const grid = $("#projects");
+  grid.addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.id); });
+  grid.addEventListener("pointermove", (e) => {
+    const c = e.target.closest(".card"); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    c.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+
+  // Filters
+  const filters = $("#filters");
+  const tabs = [["All", projects.length], ...categories.map((c) => [c, projects.filter((p) => p.category === c).length])];
+  filters.innerHTML = tabs.map(([c, n], i) => `<button class="tab" type="button" role="tab" aria-selected="${i === 0}" data-cat="${esc(c)}">${esc(c)}<span class="count">${n}</span></button>`).join("");
+  filters.addEventListener("click", (e) => {
+    const t = e.target.closest(".tab"); if (!t) return;
+    $$(".tab", filters).forEach((x) => x.setAttribute("aria-selected", String(x === t)));
+    const cat = t.dataset.cat;
+    $$(".card", grid).forEach((c) => {
+      c.hidden = cat !== "All" && c.dataset.cat !== cat;
+      if (cat !== "All") c.classList.remove("featured");
+      else if (byId[c.dataset.id].featured) c.classList.add("featured");
+    });
+  });
+
+  /* ---------- Experience ---------- */
+  $("#timeline").innerHTML = (D.experience || []).map((x) => `
+    <li class="reveal">
+      <span class="t-when">${esc(x.when)}</span>
+      <div>
+        <h3 class="t-title">${esc(x.title)} <span class="muted">at</span> <span class="t-org">${esc(x.org)}</span></h3>
+        ${x.note ? `<p class="t-note">${esc(x.note)}</p>` : ""}
+      </div>
+      ${/now|present/i.test(x.when) ? `<span class="t-now">Current</span>` : "<span></span>"}
+    </li>`).join("");
+
+  /* ---------- Skills ---------- */
+  $("#skillsGrid").innerHTML = (D.skills || []).map((g) => `
+    <div class="skill-group reveal">
+      <h3>${esc(g.group)}</h3>
+      <ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+    </div>`).join("");
+
+  /* ---------- Contact ---------- */
+  $("#email").textContent = D.email;
+  $("#email").href = `mailto:${D.email}`;
+  $("#copyEmail").addEventListener("click", () => copy(D.email, "Email copied"));
+  $("#contactLinks").innerHTML = D.links.map((l) => `<li><a class="btn btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join("");
+  $("#footCopy").textContent = `© ${NOW} ${D.name}`;
+  $(".contact-card").classList.add("reveal");
+  $("#stats").classList.add("reveal");
+
+  /* ---------- Reveal + count-up ---------- */
+  const countUp = (el) => {
+    const n = +el.dataset.n, suf = el.dataset.suf || "";
+    if (REDUCED || !n) return;
+    const t0 = performance.now(), dur = 900;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(n * e) + suf;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      if (e.target.id === "stats") $$("dd", e.target).forEach(countUp);
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 60}ms`; io.observe(el); });
+
+  /* ---------- Nav state ---------- */
+  const nav = $(".nav");
+  const navLinks = $$(".nav-links a");
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", scrollY > 8);
+    let cur = null;
+    for (const a of navLinks) {
+      const sec = $(a.getAttribute("href"));
+      if (sec && sec.getBoundingClientRect().top < innerHeight * 0.4) cur = a;
+    }
+    navLinks.forEach((a) => a.classList.toggle("active", a === cur));
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* ---------- Project detail ---------- */
+  const dlg = $("#detail");
+  function openDetail(id) {
+    const p = byId[id]; if (!p) return;
+    const links = p.links || {};
+    dlg.innerHTML = `
+      <button class="icon-btn detail-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      ${previewHTML(p)}
+      <div class="detail-body">
+        <div class="detail-meta"><span>${esc(p.category)}</span><span>${esc(p.year)}</span><span class="status ${esc(p.status)}">${esc(statusText[p.status] || p.status)}</span></div>
+        <h2 id="detailTitle">${esc(p.title)}</h2>
+        <p class="lead">${esc(p.summary)}</p>
+        <p class="desc">${esc(p.description)}</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>${esc(p.role || "N/A")}</dd></div>
+          <div><dt>Year</dt><dd>${esc(p.year)}</dd></div>
+          <div><dt>Status</dt><dd>${esc(statusText[p.status] || p.status)}</dd></div>
+        </dl>
+        ${(p.highlights || []).length ? `<h3>Highlights</h3><ul class="hl">${p.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+        <h3>Built with</h3>
+        <ul class="chips">${(p.stack || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+        <div class="detail-actions">
+          ${links.live ? `<a class="btn btn-primary" href="${esc(links.live)}" target="_blank" rel="noopener">View live ↗</a>` : ""}
+          ${links.code ? `<a class="btn" href="${esc(links.code)}" target="_blank" rel="noopener">Source code ↗</a>` : ""}
+          <span class="spacer"></span>
+          <button class="btn btn-sm share" type="button">Copy link</button>
+        </div>
+      </div>`;
+    $(".detail-close", dlg).addEventListener("click", () => dlg.close());
+    $(".share", dlg).addEventListener("click", () => copy(`${location.origin}${location.pathname}#project/${p.id}`, "Link copied"));
+    history.replaceState(null, "", `#project/${p.id}`);
+    if (!dlg.open) { dlg.showModal(); $(".detail-close", dlg).focus({ focusVisible: false }); }
+    dlg.scrollTop = 0;
+  }
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+  const fromHash = () => { const m = location.hash.match(/^#project\/(.+)$/); if (m) openDetail(decodeURIComponent(m[1])); };
+  addEventListener("hashchange", fromHash);
+  fromHash();
+})();
