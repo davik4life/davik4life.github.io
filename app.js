@@ -13,6 +13,7 @@
 
   const projects = [...D.projects].sort((a, b) => b.year - a.year);
   const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
+  D.links = D.links.filter((l) => l.url && l.url !== "#");
   const resume = D.links.find((l) => /resume|cv/i.test(l.label));
   const socials = D.links.filter((l) => l !== resume);
 
@@ -98,7 +99,7 @@
         <div class="mock"><span class="mock-label">${esc(p.id)}</span>
           <div class="mock-line hl"></div><div class="mock-line" style="width:72%"></div><div class="mock-line" style="width:55%"></div>
           <div class="mock-row"><span></span><span></span><span></span></div>
-        </div></div>${p.image ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" loading="lazy" onerror="this.remove()" />` : ""}</div>`;
+        </div></div>${p.image ? `<img src="${esc(p.image)}" alt="Screenshot of ${esc(p.title)}" decoding="async" onerror="this.remove()" />` : ""}</div>`;
 
   $("#projects").innerHTML = projects.map((p) => `
     <button class="card reveal${p.featured ? " featured" : ""}" type="button" data-id="${esc(p.id)}" data-cat="${esc(p.category)}">

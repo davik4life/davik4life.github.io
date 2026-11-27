@@ -15,10 +15,10 @@ window.PORTFOLIO = {
 
   email: "hello@example.com", // SAMPLE
   links: [
-    { label: "GitHub", url: "https://github.com/" },        // SAMPLE
-    { label: "LinkedIn", url: "https://www.linkedin.com/" }, // SAMPLE
-    { label: "X", url: "https://x.com/" },                    // SAMPLE
-    { label: "Resume", url: "#" },                            // SAMPLE
+    { label: "GitHub", url: "https://github.com/davik4life" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/davik4lifeinternetwork/" },
+    { label: "X", url: "https://x.com/davik4life" },
+    { label: "Resume", url: "#" }, // Add your resume link here (e.g. "assets/resume.pdf"); hidden until then
   ],
 
   /* Projects, shown newest first.
