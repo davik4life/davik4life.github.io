@@ -131,7 +131,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
 .hero-title { margin: 0; font-weight: 600; letter-spacing: -.04em; line-height: 1.02; font-size: clamp(42px, 6.2vw, 72px); }
 .hero-role {
-  display: block; margin-top: 6px;
+  display: block; margin-top: 6px; padding-bottom: .14em; margin-bottom: -.14em;
   background: linear-gradient(90deg, var(--muted), var(--faint)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .hero-intro { margin: 24px 0 32px; max-width: 46ch; font-size: 18px; color: var(--muted); }
@@ -144,13 +144,13 @@ a { color: inherit; text-decoration: none; }
 /* Photo + code card */
 .hero-visual { position: relative; min-width: 0; }
 .portrait {
-  position: relative; margin: 0 0 0 auto; width: 74%; aspect-ratio: 1; border-radius: 22px; overflow: hidden;
+  position: relative; margin: 0 0 0 auto; width: 66%; aspect-ratio: 1; border-radius: 22px; overflow: hidden;
   border: 1px solid var(--border-strong); background: var(--surface-2);
   box-shadow: 0 30px 80px -30px rgba(0,0,0,.5);
 }
 .portrait::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); pointer-events: none; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hero-visual .editor { position: relative; z-index: 1; width: 86%; margin-top: -34%; }
+.hero-visual .editor { position: relative; z-index: 1; width: 86%; margin-top: -9%; }
 .hero-visual .editor-code { font-size: 12.5px; padding: 14px 0; }
 .hero-visual.no-photo .editor { width: 100%; margin-top: 0; }
 
@@ -368,7 +368,7 @@ a { color: inherit; text-decoration: none; }
   .detail-body { padding: 24px 20px; }
   .editor-code, .hero-visual .editor-code { font-size: 11.5px; }
   .portrait { width: 82%; }
-  .hero-visual .editor { width: 94%; margin-top: -30%; }
+  .hero-visual .editor { width: 94%; margin-top: -8%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
