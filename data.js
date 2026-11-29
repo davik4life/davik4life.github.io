@@ -7,6 +7,7 @@
 window.PORTFOLIO = {
   name: "Victor Adeshile",
   role: "Software Engineer",
+  photo: "assets/victor.webp", // your picture in the hero; remove this line to hide it
   location: "Lagos, Nigeria",
   timezone: "Africa/Lagos",
   available: true, // shows "Available for work" in the hero

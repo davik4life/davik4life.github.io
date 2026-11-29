@@ -8,8 +8,15 @@
   <meta property="og:title" content="Victor Adeshile | Software Engineer" />
   <meta property="og:description" content="Selected work, experience and contact." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://davik4life.github.io/" />
+  <meta property="og:image" content="https://davik4life.github.io/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://davik4life.github.io/assets/og-image.jpg" />
   <meta name="theme-color" content="#0a0a0b" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -27,7 +34,7 @@
   <header class="nav">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="Home">
-        <span class="brand-mark" id="brandMark">VA</span>
+        <img class="brand-mark" src="assets/avatar.webp" alt="" width="32" height="32" />
         <span class="brand-name" id="brandName">Victor Adeshile</span>
       </a>
       <nav aria-label="Sections" class="nav-links">
@@ -62,13 +69,18 @@
         </div>
         <ul class="hero-links" id="heroLinks"></ul>
       </div>
-      <div class="editor" aria-label="Profile summary as code">
-        <div class="editor-bar">
-          <span class="dots"><i></i><i></i><i></i></span>
-          <span class="editor-tab" id="editorFile">victor.ts</span>
-          <span class="editor-lang">TypeScript</span>
+      <div class="hero-visual">
+        <figure class="portrait" id="portrait">
+          <img id="portraitImg" alt="" width="512" height="512" />
+        </figure>
+        <div class="editor" aria-label="Profile summary as code">
+          <div class="editor-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="editor-tab" id="editorFile">victor.ts</span>
+            <span class="editor-lang">TypeScript</span>
+          </div>
+          <pre class="editor-code" id="editorCode"></pre>
         </div>
-        <pre class="editor-code" id="editorCode"></pre>
       </div>
     </section>
 

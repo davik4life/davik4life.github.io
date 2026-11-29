@@ -37,12 +37,18 @@
   };
 
   /* ---------- Header & hero ---------- */
-  const initials = D.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-  $("#brandMark").textContent = initials;
   $("#brandName").textContent = D.name;
   $("#heroName").textContent = D.name;
   $("#heroRole").textContent = D.role;
   $("#heroIntro").textContent = D.intro;
+  if (D.photo) {
+    const img = $("#portraitImg");
+    img.src = D.photo;
+    img.alt = `Portrait of ${D.name}`;
+  } else {
+    $("#portrait").remove();
+    $(".hero-visual").classList.add("no-photo");
+  }
   if (resume) $("#navResume").href = resume.url; else $("#navResume").remove();
   $("#heroLinks").innerHTML = socials.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join("");
 
@@ -59,7 +65,7 @@
   const firstName = D.name.split(/\s+/)[0].toLowerCase();
   $("#editorFile").textContent = `${firstName}.ts`;
   const categories = [...new Set(projects.map((p) => p.category))];
-  const topStack = [...new Set((D.skills || []).flatMap((g) => g.items.map((i) => i.replace(/\s*\(.*\)/, ""))))].slice(0, 4);
+  const topStack = [...new Set((D.skills || []).flatMap((g) => g.items.map((i) => i.replace(/\s*\(.*\)/, ""))))].slice(0, 3);
   const current = projects.find((p) => p.status === "in-progress");
   const shipped = projects.filter((p) => p.status !== "in-progress").length;
   const S = (v) => `<span class="tk-s">"${esc(v)}"</span>`;
@@ -70,7 +76,7 @@
     `<span class="tk-w">const</span> ${firstName} <span class="tk-p">=</span> <span class="tk-p">{</span>`,
     `  ${K("name")}${S(D.name)}<span class="tk-p">,</span>`,
     `  ${K("role")}${S(D.role)}<span class="tk-p">,</span>`,
-    `  ${K("focus")}${arr(categories)}<span class="tk-p">,</span>`,
+    `  ${K("focus")}${arr(categories.slice(0, 3))}<span class="tk-p">,</span>`,
     `  ${K("stack")}${arr(topStack)}<span class="tk-p">,</span>`,
     `  ${K("shipped")}<span class="tk-n">${shipped}</span><span class="tk-p">,</span>`,
     (D.education || [])[0] ? `  ${K("studying")}${S(D.education[0].title.replace(/^B\.S\. in /, "BSc ") + ", " + D.education[0].org.replace(/Brigham Young University-Idaho/, "BYU-Idaho"))}<span class="tk-p">,</span>` : null,

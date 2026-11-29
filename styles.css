@@ -105,9 +105,8 @@ a { color: inherit; text-decoration: none; }
 .nav-inner { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
 .brand-mark {
-  width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
-  font: 600 12px var(--mono); letter-spacing: -.02em;
+  width: 32px; height: 32px; border-radius: 50%; object-fit: cover; display: block;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--accent);
 }
 .nav-links { display: flex; gap: 4px; margin-left: auto; }
 .nav-links a { padding: 6px 12px; border-radius: 8px; font-size: 14px; color: var(--muted); transition: color .2s, background .2s; }
@@ -142,9 +141,23 @@ a { color: inherit; text-decoration: none; }
 .hero-links a:hover { color: var(--text); }
 .hero-links a::after { content: "↗"; font-size: 12px; opacity: .6; }
 
+/* Photo + code card */
+.hero-visual { position: relative; min-width: 0; }
+.portrait {
+  position: relative; margin: 0 0 0 auto; width: 74%; aspect-ratio: 1; border-radius: 22px; overflow: hidden;
+  border: 1px solid var(--border-strong); background: var(--surface-2);
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.5);
+}
+.portrait::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); pointer-events: none; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-visual .editor { position: relative; z-index: 1; width: 86%; margin-top: -34%; }
+.hero-visual .editor-code { font-size: 12.5px; padding: 14px 0; }
+.hero-visual.no-photo .editor { width: 100%; margin-top: 0; }
+
 /* Code editor card */
 .editor {
   min-width: 0;
+  background-clip: padding-box;
   border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
   box-shadow: 0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset, 0 30px 80px -30px rgba(0,0,0,.45);
   overflow: hidden;
@@ -353,7 +366,9 @@ a { color: inherit; text-decoration: none; }
   .timeline > li .t-now { justify-self: start; }
   .facts { grid-template-columns: 1fr; }
   .detail-body { padding: 24px 20px; }
-  .editor-code { font-size: 12px; }
+  .editor-code, .hero-visual .editor-code { font-size: 11.5px; }
+  .portrait { width: 82%; }
+  .hero-visual .editor { width: 94%; margin-top: -30%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
