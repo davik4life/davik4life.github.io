@@ -1,3 +1,8 @@
+/*!
+ * Victor Adeshile portfolio (https://davik4life.github.io)
+ * Copyright (c) 2026 Victor Adeshile. All rights reserved.
+ * Not open source. No license is granted to copy, modify or reuse this code. See LICENSE.
+ */
 /* Renders the portfolio from window.PORTFOLIO (data.js).
    You should not need to edit this file to change content. */
 (() => {
@@ -172,7 +177,7 @@
   $("#email").href = `mailto:${D.email}`;
   $("#copyEmail").addEventListener("click", () => copy(D.email, "Email copied"));
   $("#contactLinks").innerHTML = D.links.map((l) => `<li><a class="btn btn-sm" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join("");
-  $("#footCopy").textContent = `© ${NOW} ${D.name}`;
+  $("#footCopy").textContent = `© ${NOW} ${D.name}. All rights reserved.`;
   $(".contact-card").classList.add("reveal");
   $("#stats").classList.add("reveal");
 

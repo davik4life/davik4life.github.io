@@ -1,3 +1,8 @@
+/*!
+ * Victor Adeshile portfolio (https://davik4life.github.io)
+ * Copyright (c) 2026 Victor Adeshile. All rights reserved.
+ * Not open source. No license is granted to copy, modify or reuse this code. See LICENSE.
+ */
 /* ==========================================================================
    THIS IS THE ONLY FILE YOU NEED TO EDIT.
    Every section of the site is generated from the data below.
