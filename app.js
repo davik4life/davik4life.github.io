@@ -165,6 +165,34 @@
   if ((D.education || []).length) $("#eduList").innerHTML = timelineHTML(D.education);
   else { $("#education").remove(); $('.nav-links a[href="#education"]').remove(); }
 
+  /* ---------- Certificates & badges ---------- */
+  const creds = D.credentials || [];
+  if (creds.length) {
+    const nCert = creds.filter((c) => c.type === "certificate").length, nBadge = creds.length - nCert;
+    const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    $("#credCount").textContent = [nCert && plural(nCert, "certificate"), nBadge && plural(nBadge, "badge")].filter(Boolean).join(" · ");
+    $("#credGrid").innerHTML = creds.map((c) => {
+      const isCert = c.type === "certificate";
+      const dates = [c.issued && `Issued ${c.issued}`, c.expires && `Valid to ${c.expires}`].filter(Boolean).join(" · ");
+      const media = `<img src="${esc(c.image)}" alt="${esc(c.title)} ${isCert ? "certificate" : "badge"} from ${esc(c.issuer)}" loading="lazy" decoding="async" />`;
+      return `
+      <article class="cred reveal ${isCert ? "cred-cert" : "cred-badge"}">
+        ${c.file ? `<a class="cred-media" href="${esc(c.file)}" target="_blank" rel="noopener" aria-label="Open ${esc(c.title)} in a new tab">${media}</a>` : `<div class="cred-media">${media}</div>`}
+        <div class="cred-body">
+          <span class="cred-type">${isCert ? "Certificate" : "Badge"}</span>
+          <h3>${esc(c.title)}</h3>
+          <p class="cred-issuer">${esc(c.issuer)}</p>
+          ${dates ? `<p class="cred-dates">${esc(dates)}</p>` : ""}
+          ${c.id ? `<p class="cred-id" title="Credential ID">ID ${esc(c.id)}</p>` : ""}
+          ${c.verify || c.file ? `<div class="cred-actions">
+            ${c.verify ? `<a class="btn btn-sm" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify ↗</a>` : ""}
+            ${c.file ? `<a class="btn btn-sm" href="${esc(c.file)}" target="_blank" rel="noopener">${isCert ? "View PDF" : "Full size"} ↗</a>` : ""}
+          </div>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+  } else { $("#credentials").remove(); $('.nav-links a[href="#credentials"]').remove(); }
+
   /* ---------- Skills ---------- */
   $("#skillsGrid").innerHTML = (D.skills || []).map((g) => `
     <div class="skill-group reveal">

@@ -70,6 +70,21 @@ window.PORTFOLIO = {
       links: { live: "https://zyria.ng" },
     },
     {
+      id: "layer5", category: "Open Source", year: 2026, status: "live", hue: 170, featured: true,
+      title: "Layer5 and Meshery",
+      image: "assets/layer5.webp",
+      summary: "Open-source contributor to Meshery, the cloud native manager from Layer5.",
+      description: "Layer5 builds open-source tools for cloud native engineering teams. Its flagship project, Meshery, is a CNCF project for designing, deploying and managing Kubernetes-based infrastructure collaboratively. I contribute to Meshery and its design ecosystem, and I am a Certified Meshery Contributor.",
+      role: "Open-source contributor", // CONFIRM: e.g. "Contributor, Meshery UI"
+      stack: ["Meshery", "Kubernetes", "Go", "React", "Cloud Native"],
+      highlights: [
+        "Certified Meshery Contributor (CMC), issued by the Meshery Authors",
+        "Earned the Layer5 Design Pioneer badge (level 1) for publishing infrastructure designs",
+        "Contributions to the Meshery open-source codebase and community", // CONFIRM: name specific PRs or features
+      ],
+      links: { live: "https://layer5.io", code: "https://github.com/meshery/meshery" },
+    },
+    {
       id: "express-wages", category: "Mobile App", year: 2023, period: "2023 to now", status: "live", hue: 150,
       title: "Express Wages",
       image: "assets/express-wages.webp",
@@ -153,6 +168,41 @@ window.PORTFOLIO = {
     },
     {
       when: "2009 to 2011", title: "Diploma in Computer Engineering and Networking", org: "SOFT-TECH Computer Engineering College",
+    },
+  ],
+
+  /* Certificates and badges.
+     type:    "certificate" | "badge"
+     image:   preview shown on the card (a webp of the badge, or of the certificate's first page)
+     file:    the full certificate or badge, opened when the card's image is clicked
+     verify:  optional public verification link
+     issued / expires / id: optional details */
+  credentials: [
+    {
+      type: "certificate",
+      title: "Certified Meshery Contributor",
+      issuer: "Meshery Authors",
+      issued: "Dec 2026", expires: "Dec 2028",
+      id: "739a0efb-fc5d-4fd5-9834-4e0c151099c6",
+      image: "assets/credentials/meshery-contributor-certificate.webp",
+      file: "assets/credentials/meshery-contributor-certificate.pdf",
+      verify: "https://cloud.meshery.io/academy/certificates/739a0efb-fc5d-4fd5-9834-4e0c151099c6",
+    },
+    {
+      type: "badge",
+      title: "Meshery Contributor (CMC)",
+      issuer: "Meshery",
+      issued: "Dec 2026",
+      image: "assets/credentials/meshery-contributor-badge.webp",
+      file: "assets/credentials/meshery-contributor-badge.png",
+      verify: "https://cloud.meshery.io/academy/certificates/739a0efb-fc5d-4fd5-9834-4e0c151099c6",
+    },
+    {
+      type: "badge",
+      title: "Design Pioneer, Level 1",
+      issuer: "Layer5",
+      image: "assets/credentials/layer5-design-pioneer-badge.webp",
+      file: "assets/credentials/layer5-design-pioneer-badge.png",
     },
   ],
 
